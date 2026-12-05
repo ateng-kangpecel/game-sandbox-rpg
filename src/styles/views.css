@@ -1,0 +1,590 @@
+/**
+ * ============================================================================
+ * STYLING SPESIFIK TAMPILAN VIEW DARK SOULS (VIEWS CSS)
+ * ============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+   PEMBUATAN KARAKTER (CHARACTER CREATION - CHOOSE THY ORIGIN)
+   -------------------------------------------------------------------------- */
+.creation-container {
+  max-width: 860px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: linear-gradient(180deg, #12151c 0%, #090a0d 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.95), 0 0 15px rgba(197, 160, 89, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+}
+
+.creation-header {
+  text-align: center;
+  border-bottom: 1px solid #232936;
+  padding-bottom: 1.25rem;
+}
+
+.creation-header h2 {
+  font-size: 2rem;
+  letter-spacing: 4px;
+  color: var(--text-gold-bright);
+}
+
+.creation-header p {
+  font-family: var(--font-family-lore);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.creation-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.creation-form-group label {
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  letter-spacing: 1.5px;
+  color: var(--text-gold);
+  text-transform: uppercase;
+}
+
+.background-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.background-card {
+  background: linear-gradient(180deg, #11141b 0%, #0a0b0f 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: relative;
+}
+
+.background-card:hover {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, #181d26 0%, #0d0f14 100%);
+  box-shadow: 0 0 14px rgba(197, 160, 89, 0.2);
+  transform: translateY(-2px);
+}
+
+.background-card.selected {
+  border-color: var(--border-gold-glow);
+  background: linear-gradient(180deg, #241d13 0%, #120e09 100%);
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
+}
+
+.background-card h4 {
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: var(--text-gold-bright);
+}
+
+.background-card p {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.background-card .stat-preview {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  border-top: 1px solid #1f2532;
+  padding-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   PANEL KARAKTER SIDEBAR (THE ASHEN VESSEL)
+   -------------------------------------------------------------------------- */
+.character-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.character-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #1c212b 0%, #0d0f14 100%);
+  border: 2px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.25);
+}
+
+.character-info h3 {
+  font-size: 1.15rem;
+  letter-spacing: 1.5px;
+  color: var(--text-gold-bright);
+}
+
+.character-info .bg-title {
+  font-family: var(--font-family-lore);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.attribute-box {
+  background: #090b0e;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.attribute-box .attr-name {
+  font-family: var(--font-family-heading);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.attribute-box .attr-val {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-gold);
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.775rem;
+}
+
+.skill-name {
+  text-transform: capitalize;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.skill-level {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+/* --------------------------------------------------------------------------
+   TAMPILAN LOKASI & AKTIVITAS (LOCATION VIEW)
+   -------------------------------------------------------------------------- */
+.location-hero {
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #151921 0%, #0b0d11 100%);
+  border: 1px solid var(--border-gold);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.location-hero h2 {
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: var(--text-gold-bright);
+}
+
+.location-description {
+  font-family: var(--font-family-lore);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.activity-card {
+  background: linear-gradient(180deg, #101319 0%, #080a0d 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: all var(--transition-fast);
+}
+
+.activity-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.2);
+  transform: translateY(-1px);
+}
+
+.activity-card h4 {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: var(--text-gold);
+}
+
+.activity-card p {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.activity-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+}
+
+.time-cost-badge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   ARENA PERTARUNGAN DARK SOULS (COMBAT ARENA VIEW)
+   -------------------------------------------------------------------------- */
+.combat-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+}
+
+/* Bilah Bar HP Boss Khusus Musuh Kuat (Boss Health Bar) */
+.boss-health-bar-container {
+  background: linear-gradient(180deg, #1c0e0e 0%, #0a0505 100%);
+  border: 1px solid #7f1d1d;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.25rem;
+  box-shadow: 0 0 20px rgba(185, 28, 28, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.boss-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boss-title-row h3 {
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  color: #f87171;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+.combatants-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.combatant-card {
+  background: linear-gradient(180deg, #12151d 0%, #0a0c10 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.combatant-card.active-turn {
+  border-color: var(--border-gold-glow);
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.35);
+}
+
+.combatant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.combat-log-box {
+  background: #050608;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-family: var(--font-family-base);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.log-entry {
+  line-height: 1.5;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+}
+
+.log-entry.player {
+  color: #93c5fd;
+  background-color: rgba(30, 58, 138, 0.12);
+  border-left-color: #3b82f6;
+}
+
+.log-entry.enemy {
+  color: #fca5a5;
+  background-color: rgba(127, 29, 29, 0.12);
+  border-left-color: #ef4444;
+}
+
+.log-entry.reward {
+  color: #86efac;
+  font-weight: 600;
+  background-color: rgba(22, 101, 52, 0.12);
+  border-left-color: #22c55e;
+}
+
+.log-entry.danger {
+  color: #fde047;
+  font-weight: 600;
+  background-color: rgba(180, 83, 9, 0.12);
+  border-left-color: #f59e0b;
+}
+
+.log-entry.system {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.combat-actions-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   DIALOG NPC & TOKO PEDAGANG (DIALOGUE & SHOP VIEW)
+   -------------------------------------------------------------------------- */
+.dialogue-speaker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #1f2532;
+  padding-bottom: 1rem;
+}
+
+.dialogue-bubble {
+  background: linear-gradient(180deg, #141720 0%, #0a0c10 100%);
+  border-left: 3px solid var(--border-gold);
+  padding: 1.25rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-family-lore);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-style: italic;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.dialogue-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dialogue-choice-btn {
+  text-align: left;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(180deg, #11141b 0%, #080a0d 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  letter-spacing: 1px;
+  transition: all var(--transition-fast);
+}
+
+.dialogue-choice-btn:hover {
+  background: linear-gradient(180deg, #1c222e 0%, #0e1117 100%);
+  border-color: var(--border-gold);
+  color: var(--text-gold-bright);
+  padding-left: 1.5rem;
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.25);
+}
+
+.shop-tabs {
+  display: flex;
+  gap: 0.6rem;
+  border-bottom: 1px solid #1f2532;
+  padding-bottom: 0.65rem;
+}
+
+.shop-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.shop-item-card {
+  background: linear-gradient(180deg, #11141a 0%, #080a0d 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   INVENTARIS & PERLENGKAPAN (INVENTORY & LORE VIEW)
+   -------------------------------------------------------------------------- */
+.equipment-slots-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.equipment-slot-card {
+  background: linear-gradient(180deg, #101319 0%, #07080b 100%);
+  border: 1px dashed #262c38;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.equipment-slot-card.equipped {
+  border-style: solid;
+  border-color: var(--border-gold);
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.2);
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+}
+
+.item-card {
+  background: linear-gradient(180deg, #101319 0%, #07080b 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  transition: all var(--transition-fast);
+}
+
+.item-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+}
+
+.item-name {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: var(--text-gold);
+}
+
+.item-lore-text {
+  font-family: var(--font-family-lore);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid #1a1e28;
+  padding-top: 0.4rem;
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+
+.quest-card {
+  background: linear-gradient(180deg, #11141b 0%, #080a0e 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quest-card.ready {
+  border-color: var(--border-gold-glow);
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+}
+
+/* Grid Studio Pembuatan Karakter yang Responsif di Desktop & Mobile */
+.creation-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.creation-preview-col {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .creation-container {
+    margin: 0.5rem auto;
+    padding: 1.15rem;
+  }
+
+  .creation-studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creation-preview-col {
+    position: static;
+  }
+}

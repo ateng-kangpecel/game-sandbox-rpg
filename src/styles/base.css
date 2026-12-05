@@ -1,0 +1,111 @@
+/**
+ * ============================================================================
+ * STYLING DASAR & RESET BERTEMA DARK SOULS (BASE CSS)
+ * ============================================================================
+ * Menghadirkan atmosfer visual gelap, redup, dengan efek vignette di sekeliling
+ * layar serta tipografi huruf kapital berspasi lebar khas game souls.
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(25, 29, 38, 0.45) 0%, transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(18, 12, 7, 0.4) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Efek Vignette Khas Dark Souls di Tepi Layar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.85) 100%);
+  z-index: 99;
+}
+
+/* Judul Tipografi Bergaya Sinematik Souls */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  color: var(--text-gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+a {
+  color: var(--text-gold);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--text-gold-bright);
+}
+
+/* Tombol Dasar Bergaya Batu Kuno */
+button {
+  font-family: var(--font-family-heading);
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+input, select, textarea {
+  font-family: var(--font-family-base);
+  font-size: 0.95rem;
+  background-color: var(--bg-card-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  outline: none;
+  transition: all var(--transition-fast);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 8px rgba(197, 160, 89, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Scrollbar Minimalis Gelap */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #232730;
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-gold);
+}

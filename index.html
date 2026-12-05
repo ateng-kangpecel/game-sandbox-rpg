@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Grand Sandbox Text RPG - A dark fantasy browser sandbox RPG where the world does not revolve around the player.">
+  <title>Grand Sandbox Text RPG - Ashen Chronicle</title>
+
+  <!-- Google Fonts: Cinzel & Inter untuk tipografi Dark Souls -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Styling Files Bertema Dark Souls -->
+  <link rel="stylesheet" href="/src/styles/variables.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/views.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header Aplikasi Atas Bergaya Kuil Gotik -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-icon">🔥</span>
+        <h1>Grand Sandbox RPG</h1>
+      </div>
+
+      <!-- Status Bar Ringkas Global -->
+      <div class="header-status">
+        <div class="status-badge time" title="Waktu Dunia Berbasis Aktivitas">
+          <span>⏳</span>
+          <span id="header-time">Hari 1 - Pagi</span>
+        </div>
+        <div class="status-badge location" title="Wilayah Saat Ini">
+          <span>📍</span>
+          <span id="header-location">Kota Oakhaven</span>
+        </div>
+        <div class="status-badge gold" title="Koin Emas (Souls)">
+          <span>🪙</span>
+          <span id="header-gold">0 Emas</span>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Cepat Menu Header -->
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="btn-sound-toggle" title="Aktifkan/Matikan Efek Suara">
+          🔊 Suara
+        </button>
+        <button class="btn btn-secondary btn-sm" id="nav-btn-location" title="Kembali ke Lokasi & Aktivitas">
+          📍 Wilayah
+        </button>
+        <button class="btn btn-secondary btn-sm" id="nav-btn-inventory" title="Buka Tas Inventaris & Perlengkapan">
+          🎒 Tas
+        </button>
+        <button class="btn btn-secondary btn-sm" id="nav-btn-quests" title="Buka Jurnal Misi">
+          📜 Misi
+        </button>
+        <button class="btn btn-gold btn-sm" id="btn-quick-save" title="Simpan Jiwa & Progres ke Browser">
+          💾 Simpan
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-game-options" title="Menu Opsi & Backup Save Data">
+          ⚙️ Opsi
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Navigasi Khusus Tampilan Ponsel (Mobile) -->
+    <nav class="mobile-nav-tabs" id="mobile-nav-tabs">
+      <button class="tab-btn active" id="tab-btn-stage">⚔️ Aksi & Konten</button>
+      <button class="tab-btn" id="tab-btn-character">📊 Status Karakter</button>
+    </nav>
+
+    <!-- Kontainer Grid Utama Game -->
+    <div class="main-container">
+      <!-- Kolom Sisi Kiri: Status Karakter (The Ashen Vessel) -->
+      <aside class="sidebar-character" id="sidebar-character">
+        <!-- Dirender secara dinamis oleh CharacterView.js -->
+      </aside>
+
+      <!-- Kolom Tengah/Kanan: Panggung Aksi Utama -->
+      <main class="main-stage" id="main-stage">
+        <!-- Dirender secara dinamis oleh UI Views (ActivityView, CombatView, DialogueView, dll) -->
+      </main>
+    </div>
+
+    <!-- Footer Aplikasi Bernuansa Dark Souls -->
+    <footer class="app-footer">
+      Grand Sandbox Text RPG &bull; Ashen Chronicle &bull; <em>"The World Does Not Revolve Around The Player"</em>
+    </footer>
+  </div>
+
+  <!-- Wadah Notifikasi Melayang (Toast) -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Modal Dialog Kustom Universal -->
+  <div class="modal-backdrop hidden" id="app-modal">
+    <div class="modal-box"></div>
+  </div>
+
+  <!-- Skrip Eksekusi Utama -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
