@@ -2,93 +2,127 @@
 
 ## Project purpose
 
-This repository contains a browser-based, single-player prototype of **Grand Sandbox Text RPG**. The product vision and requirements are defined in `PRD.md`.
+This repository contains a browser-based, single-player fantasy sandbox RPG: **Grand Sandbox Text RPG**. The product vision, mechanics, and requirements are defined in `README.md`, `PRD.md`, and `GDD.md`.
 
 The core philosophy is:
 
 > The World Does Not Revolve Around The Player.
 
-Build a small, coherent, playable prototype first. Do not attempt to implement the entire long-term game vision in one pass.
+Build coherent, testable, bug-free systems incrementally. Do not attempt to implement every expanded feature in a single giant pass.
 
 ## First steps
 
 Before changing files:
 
-1. Read `PRD.md` completely.
-2. Inspect the existing repository and identify its current state.
+1. Read `README.md`, `PRD.md`, and `GDD.md` completely.
+2. Inspect the existing repository and identify its current state (especially `src/data/*`, `src/logic/*`, `src/ui/*`, `src/storage/saveSystem.js`, and `tests/*.test.js`).
 3. Summarize the proposed implementation plan.
 4. Identify ambiguities that block the next concrete task.
-5. If a decision does not block progress, choose a conservative default, document it, and keep it easy to change.
+5. If a decision does not block progress, choose a conservative default aligned with `GDD.md`, document it, and keep it easy to change.
 
 Do not replace or restructure existing work without understanding it.
 
-## Prototype scope
+## Project scope
 
-The initial prototype is:
+The game is:
 
 - Single-player.
-- Browser-based.
-- HTML, CSS, and JavaScript.
-- Vite development server.
-- Local browser persistence using LocalStorage or IndexedDB.
-- Designed to run locally and later be exportable as an HTML5 browser build for itch.io.
+- Browser-based (responsive across desktop and mobile viewports).
+- HTML, CSS, and Vanilla JavaScript (ES Modules).
+- Vite development server & Vitest automated test runner.
+- Local browser persistence using `LocalStorage` (plus JSON export/import backup).
+- Designed to run locally and be exportable as a standalone HTML5 browser build.
 
-Do **not** add these unless explicitly requested:
+Do **not** add these unless explicitly requested by the owner:
 
 - Python or FastAPI backend.
 - PostgreSQL or Supabase.
-- Authentication or accounts.
-- Cloud saves.
-- Payment processing or top-ups.
-- Multiplayer.
-- Guild system.
+- Authentication or user accounts.
+- Cloud saves or cross-device sync.
+- Payment processing or real-money top-ups.
+- Live multiplayer networking (keep combat unit arrays and turn order clean/deterministic, but do not build network sockets).
+- Uncached runtime generative AI calls inside core gameplay loops.
 
-The owner may introduce these technologies in a later phase. Do not pre-emptively build them.
+The owner may introduce external services in a later phase. Do not pre-emptively build them.
 
 ## Engineering principles
 
-1. **Keep it understandable.** Prefer straightforward code over clever abstractions.
-2. **Separate concerns.** Keep game rules/state separate from UI rendering and persistence.
-3. **Use data-driven content.** Store definitions for items, enemies, quests, locations, backgrounds, and recipes in organized data modules/files where practical.
-4. **Centralize formulas.** Damage, EXP, prices, time costs, and other rules should not be duplicated across UI handlers.
+1. **Keep it understandable.** Prefer straightforward, readable code over clever abstractions.
+2. **Separate concerns.** Keep game rules and state (`src/logic/*`, `src/data/*`) strictly separate from UI rendering (`src/ui/*`) and persistence (`src/storage/*`). Never reference `document`, `window`, `localStorage`, or `AudioContext` inside `src/logic/` or `src/data/`.
+3. **Use data-driven content.** Store definitions for races, backgrounds, traits, life skills, items, mounts, mercenaries, enemies, quests/contracts, locations, recipes, and Step Mode events in organized `src/data/` modules as plain serializable objects.
+4. **Centralize formulas.** Damage, mitigation, 3-tier attribute derivations, `Lv 1–500` steep exponential EXP curves, skill progression, `1:6` realtime conversions, Step Mode travel/stamina rates, prices, enhancement probabilities, and defeat/trauma penalties MUST live exclusively in `src/logic/formulas.js`—never duplicated across UI handlers.
 5. **Keep dependencies lean.** Add a dependency only when it solves a real project need.
-6. **Avoid premature architecture.** Do not build plugin systems, microservices, event buses, or generic frameworks without a demonstrated need.
-7. **Make changes incrementally.** Implement one coherent feature at a time.
+6. **Avoid premature architecture.** Do not build plugin systems, microservices, or over-engineered frameworks without a demonstrated need. Keep `src/main.js` focused on initialization, clock ticking, and coordination.
+7. **Make changes incrementally.** Implement one coherent feature or bug fix at a time.
 8. **Preserve existing behavior.** Avoid unrelated refactors during feature work.
-9. **Handle invalid state.** Validate player actions and save data; show useful feedback rather than silently failing.
+9. **Handle invalid state & prevent silly bugs.**
+   - **Canonical Field Names Only:** Enforce exact keys everywhere—5 Primary Attributes (`STR`, `DEF`, `AGI`, `INT`, `VIT`), Secondary Attributes (`secondaryStats`), Tertiary Attributes (`tertiaryStats`), Vitals (`hp`, `maxHp`, `mp`, `maxMp`, `stamina`, `maxStamina`, `hunger`, `fatigue`), Currency (`gold`), and Pure Life Skills (`mining`, `herbalism`, `logging`, `hunting`, `smithing`, `alchemy`, `cooking`, `tailoring`, `trading`, `survival`, `appraisal`—zero weapon skills).
+   - **Zero-NaN & Clamping Guard:** Never divide by zero (use asymptotic curves like `DEF / (DEF + 40)`), default optional numeric modifiers with `?? 0`, and clamp *Death Trauma* secondary stats at `>= 0` so no stat ever becomes negative.
+   - **Single Authoritative Realtime Clock:** Use one timestamp-based clock (`1` real hour = `6` in-game hours) rather than uncoordinated `setInterval` timers across views.
+   - **DOM Listener Hygiene:** Never stack duplicate `addEventListener` bindings when re-rendering UI containers.
+   - **Structured Validation:** Validate player actions (`gold`, `stamina`, `mp`, carry capacity, requirements, time period) and save data; return `{ ok: false, reason, message }` and show clear user feedback rather than silently failing.
 10. **No secrets in frontend.** Never place API keys, service-role keys, payment secrets, or credentials in browser code.
 
 ## Gameplay requirements
 
-Follow `PRD.md` for gameplay scope. Important constraints:
+Follow `PRD.md` and `GDD.md` for gameplay scope. Important constraints:
 
-- No mandatory main story.
-- Character background gives starting mechanical differences but does not lock future playstyle.
-- Progression is hybrid: character level plus activity-based skill progression.
-- Combat is turn-based.
-- World time advances through activities.
-- Exploration uses authored rules/tables for the prototype, not a complex procedural simulation.
-- NPC dialogue is manually authored; do not call generative AI at runtime.
-- Equipment uses fixed stats; do not generate random equipment attributes.
-- Defeat returns the player to a safe location, applies a configurable Gold/time penalty, and does not destroy equipment or inventory.
-- Keep the world rules consistent. Do not grant rewards or exceptions merely because the player is the protagonist.
+- **No Mandatory Main Story:** Players are ordinary individuals in an indifferent world; keep world rules consistent without granting protagonist plot armor or special exceptions.
+- **Character Creation & Random Traits:**
+  - Race and mechanical background shape starting attributes, gear, capital, and standing without permanently locking future playstyle.
+  - Traits are rolled randomly with probability weights scaled by **Difficulty** (higher difficulty = higher chance of harsh flaws), affecting all 3 attribute tiers and gameplay, with **at most 1 reroll** allowed during creation.
+- **3-Tier Attributes & Extreme Progression (`Lv 1–500`):**
+  - 5 Primary Attributes (`STR`, `DEF`, `AGI`, `INT`, `VIT`) with **100% free player point allocation** on level-up.
+  - Secondary Attributes (direct combat & survival stats) and Tertiary Attributes (world, crafting, gathering, economy & travel stats).
+  - Level cap up to **Level 500** with a steep exponential EXP curve.
+- **Pure Life Skills Only:**
+  - Exclude combat/weapon skills (`swordsmanship`, `archery`, etc.). All skills are pure life skills (`mining`, `herbalism`, `logging`, `hunting`, `smithing`, `alchemy`, `cooking`, `tailoring`, `trading`, `survival`, `appraisal`).
+  - Life skills level up strictly through performing their related activities (never from general exploration).
+  - Crafting life skills unlock new recipes; non-crafting life skills increase relevant Secondary and Tertiary attributes only (never Primary attributes).
+- **Always-Realtime World Clock (`1 Real Hour = 6 In-Game Hours`):**
+  - World time runs continuously in realtime (including during combat) at a `1:6` ratio (`1` day = `4` periods: `morning`, `afternoon`, `evening`, `night`).
+  - Town merchants close at `night`. Outside towns/dungeons, players may rest **only during `night`** (with RNG ambush risk).
+- **Step Mode & Survival Logistics:**
+  - Traveling inside or outside towns enters **Step Mode**, modifiable by stats (small multiplier), mounts (significant multiplier), and a `Run` option (faster travel speed at the cost of faster `stamina` drain).
+  - Outside towns/safe points, Step Mode triggers depth- and time-period-gated encounters (ambushes, merchants attacked by bandits, rival adventurers/mercenaries, loot) alongside *SimpleMMO*-style atmospheric ambient texts/sayings when no mob is triggered.
+  - Step Mode exposes `Hunt`, `Gather`, and `Rest` actions; `Rest` initiates a `15`-minute in-game countdown (`2.5` real minutes) allowing potion brewing, cooking, or sleeping before resuming travel.
+  - Hunger, fatigue, and travel rations apply consistently.
+- **Universal Stamina & Squad Turn-Based Combat (`5v5` / `3v10`):**
+  - Every physical action—including combat attacks and physical skills—consumes `stamina`.
+  - Support multi-unit squad combat (`5v5`, `3v10`) with turn order determined by `AGI + dice roll` modified by stances and skills.
+  - Players select 1 of 3 **Combat Stances** *before* battle begins (affecting direct combat stats only), then execute classic turn actions (`Attack`, `Skill`, `Defend`, `Item`, `Flee`) alongside status effects.
+  - **Mage Intent Detection Passive:** Enemy intent badges activate at battle start **only if** an alive party Mage has the dedicated passive skill and sufficient `MP`, draining `MP` per second while active and deactivating immediately when `MP` reaches `0` or the Mage dies (reactivating if `MP` is restored).
+- **Defeat Recovery & Death Trauma:**
+  - Defeat evacuates the player to a safe location, deducts `25%` of carried Gold, advances time, preserves all equipment and inventory, and applies the passive debuff **Death Trauma**—cutting all Secondary Attributes by `50%` (clamped `>= 0`, never negative) for **2 real hours** (`12` in-game hours).
+- **Crafting, Enhancement (`+1` to `+10`), Economy & Safehouses:**
+  - Crafting starts at low grade (scaling with life skill level), with recipes purchased from town merchants.
+  - Blacksmith equipment enhancement spans `+1` to `+10` with real failure risks: burned materials, level downgrade, or item breakage (immediately clearing broken equipped slots and recalculating stats).
+  - Owning a personal house (*Safehouse*) provides storage stash, safe rest, and slots for upgradeable **Crafting Tables** and **Alchemy Pots** that raise success rates, reduce enhancement failure risks, and multiply life-skill EXP gain.
+  - Regional supply/demand pricing, faction reputation, dynamic timed contracts, and hireable mercenaries operate under consistent world rules.
 
-Where PRD details are undecided, use small, clearly documented prototype defaults. Make balancing values easy to adjust.
+Where `PRD.md` or `GDD.md` details are undecided, use small, clearly documented defaults and keep balancing values easy to adjust in `src/config.js` or `src/data/*`.
+
+## Imaginative yet grounded content standards
+
+- Write vivid, atmospheric, and world-consistent text for Step Mode ambient events, rumors, NPC dialogues, and encounters rooted in scarcity, regional depth (`edge`, `mid`, `deep`), weather, and time of day.
+- Never write generic placeholder text, fourth-wall jokes, or "chosen one" flattery.
 
 ## UI and accessibility
 
-- Build a readable, responsive interface for desktop and mobile browsers.
-- Prioritize clear information hierarchy and usable controls.
-- Provide feedback for actions, errors, combat results, and save status.
+- Build a readable, responsive **Tactical Dark Fantasy Command HUD** for desktop (3-zone layout) and mobile browsers (sticky vital header + bottom navigation).
+- Use dark slate panels, crisp `1px` structural borders, antique brass active highlights, high-contrast parchment text, and tabular monospace numbers (`font-variant-numeric: tabular-nums`) for all stats, timers, and currency.
+- Replace emojis with monochrome SVG RPG icons (Game-icons.net style) and 2D portraits/banners.
+- Prioritize clear information hierarchy and usable controls: show upfront `[Period]`, `[Stamina/MP]`, and `[Gold]` costs on action buttons, and display `+` / `-` stat-diff comparisons when inspecting equipment.
+- Provide clear feedback for actions, errors, combat results, status debuffs (*Death Trauma* timer, Mage intent drain), and save status.
 - Avoid relying on color alone to communicate important states.
-- Ensure buttons and interactive controls are usable with keyboard and touch where practical.
+- Ensure buttons and interactive controls are usable with keyboard (`1–9`, `I`, `C`, `J`, `Esc`) and touch where practical.
 - Keep player-facing text separate from core game logic to support future localization.
 
 ## Save data
 
-- Local save only for the prototype.
-- Include a save schema/version field so future changes can be handled safely.
-- Validate loaded data and handle missing, malformed, or older saves gracefully.
+- Local save only (`LocalStorage` / IndexedDB) with Autosave, manual slots, optional Ironman mode, and JSON export/import backup.
+- Include a save `schemaVersion` field matching `SAVE_VERSION` in `src/config.js` so future schema changes migrate safely.
+- Validate loaded data and handle missing, malformed, or older saves gracefully (including reconciling elapsed `1:6` realtime timers on reload).
 - Do not silently overwrite a valid save when starting a new game.
 - Provide a deliberate new-game/reset flow with confirmation.
 - Do not claim cloud backup or cross-device synchronization.
@@ -97,20 +131,23 @@ Where PRD details are undecided, use small, clearly documented prototype default
 
 For each meaningful change:
 
-1. Run the relevant tests, if present.
-2. Run the production build or equivalent validation.
+1. Run the relevant tests (`npm test`), if present.
+2. Run the production build (`npm run build`) or equivalent validation.
 3. Fix errors introduced by the change.
 4. Report exactly what was tested and what was not tested.
 
 Add tests for core game rules where practical, especially:
 
-- Damage and combat resolution.
-- EXP and level progression.
-- Inventory operations.
-- Item use and equipment changes.
-- Quest state transitions.
-- Activity time costs.
-- Save/load validation.
+- 3-tier attribute derivations, free stat allocation, and zero-NaN / non-negative clamping.
+- EXP and level progression up to Level 500.
+- Difficulty-weighted random trait rolls and 1x reroll enforcement.
+- Pure life skill progression (activity-only leveling, recipe unlocks, secondary/tertiary stat boosts).
+- `1:6` realtime clock advancement, night restrictions, and timed contract expiration.
+- Step Mode travel multipliers (stats, mounts, `Run` stamina drain), depth-gated events, and `15`-minute in-game `Rest` countdowns.
+- Squad combat turn order (`AGI + dice + stance`), universal stamina consumption, Mage passive intent detection MP drain, and `25%` Gold + *Death Trauma* defeat recovery.
+- Inventory operations, item use, equipment changes, and `+1` to `+10` enhancement success/burn/downgrade/breakage.
+- Quest/contract state transitions and regional economy pricing.
+- Save/load validation and schema migration.
 
 Do not claim a feature works unless it has been exercised or tested.
 
